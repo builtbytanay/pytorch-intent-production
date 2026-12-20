@@ -1,0 +1,25 @@
+text,label
+refund my payment,billing
+invoice has wrong amount,billing
+charged twice for subscription,billing
+cancel my billing subscription,billing
+payment failed on invoice,billing
+need a refund for charge,billing
+billing payment not received,billing
+please send my invoice,billing
+reset my password,account
+cannot login to account,account
+change my email address,account
+unlock my user account,account
+forgot password please help,account
+account login is blocked,account
+update email on account,account
+password reset link expired,account
+application crashes on startup,technical
+server error loading page,technical
+app is slow and crashes,technical
+technical error in application,technical
+website page does not load,technical
+connection timeout server error,technical
+fix broken application screen,technical
+app crashes after update,technical

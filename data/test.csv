@@ -1,0 +1,10 @@
+text,label
+please refund payment,billing
+wrong invoice charge,billing
+subscription billing failed,billing
+my password reset failed,account
+please unlock account,account
+change account email,account
+application crashes again,technical
+server connection timeout,technical
+page loading error,technical
