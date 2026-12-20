@@ -1,0 +1,32 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+      - run: pip install -r requirements-dev.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m intent_service.pipeline train --data data/train.csv --epochs 20
+      - run: python -m intent_service.pipeline evaluate --data data/test.csv
+      - run: docker build -t intent-service:ci .
+      - name: Container prediction smoke test
+        run: |
+          docker run -d --name intent -p 8000:8000 -v "$PWD/artifacts:/app/artifacts:ro" intent-service:ci
+          trap 'docker logs intent; docker rm -f intent' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/health/ready; then break; fi
+            sleep 2
+          done
+          curl -fsS http://localhost:8000/health/ready
+          curl -fsS http://localhost:8000/predict -H 'Content-Type: application/json' -d '{"texts":["refund my payment"]}' > /tmp/prediction.json
+          python -c "import json; result=json.load(open('/tmp/prediction.json')); assert result['predictions'][0]['label']=='billing'"
