@@ -104,5 +104,3 @@ tests/           # Numerical, resume, data, startup, and HTTP tests
 .github/workflows/ci.yml
 Dockerfile
 ```
-
-Banglay: age test chalao, tarpor train ar evaluate koro. Sheshe API start kore `/docs` theke prediction dekho. Nijer dataset-e use korar age alada validation/test data diye quality measure koro.
